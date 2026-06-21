@@ -1,0 +1,1196 @@
+use faculty_timetable_db
+switched to db faculty_timetable_db
+db.createCollection("departments")
+db.createCollection("faculty")
+db.createCollection("subjects")
+db.createCollection("classes")
+db.createCollection("rooms")
+db.createCollection("time_slots")
+db.createCollection("days")
+db.createCollection("faculty_subjects")
+db.createCollection("timetable")
+db.createCollection("faculty_workload")
+db.createCollection("attendance_hours")
+db.createCollection("notifications")
+{ ok: 1 }
+db.departments.insertMany([
+  {
+    department_id: 1,
+    department_name: "CSE",
+    hod_name: "Dr. Kumar"
+  },
+  {
+    department_id: 2,
+    department_name: "ECE",
+    hod_name: "Dr. Ramesh"
+  },
+  {
+    department_id: 3,
+    department_name: "EEE",
+    hod_name: "Dr. Priya"
+  }
+])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a381b39727f50bbd2ce6c80'),
+    '1': ObjectId('6a381b39727f50bbd2ce6c81'),
+    '2': ObjectId('6a381b39727f50bbd2ce6c82')
+  }
+}
+db.faculty.insertMany([
+  {
+    faculty_id: 101,
+    faculty_name: "Dr. Saran",
+    designation: "Assistant Professor",
+    department_id: 1,
+    department_name: "CSE",
+    email: "saran@college.edu",
+    phone_number: "9876543210"
+  },
+  {
+    faculty_id: 102,
+    faculty_name: "Dr. Kavya",
+    designation: "Associate Professor",
+    department_id: 1,
+    department_name: "CSE",
+    email: "kavya@college.edu",
+    phone_number: "9876501234"
+  },
+  {
+    faculty_id: 103,
+    faculty_name: "Dr. Rahul",
+    designation: "Assistant Professor",
+    department_id: 2,
+    department_name: "ECE",
+    email: "rahul@college.edu",
+    phone_number: "9123456780"
+  },
+  {
+    faculty_id: 104,
+    faculty_name: "Dr. Greeshma",
+    designation: "Assistant Professor",
+    department_id: 3,
+    department_name: "EEE",
+    email: "greeshma@college.edu",
+    phone_number: "9001234567"
+  }
+])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a381b45727f50bbd2ce6c83'),
+    '1': ObjectId('6a381b45727f50bbd2ce6c84'),
+    '2': ObjectId('6a381b45727f50bbd2ce6c85'),
+    '3': ObjectId('6a381b45727f50bbd2ce6c86')
+  }
+}
+db.subjects.insertMany([
+  {
+    subject_id: 201,
+    subject_name: "DBMS",
+    semester: 5,
+    credits: 4,
+    department_id: 1,
+    department_name: "CSE"
+  },
+  {
+    subject_id: 202,
+    subject_name: "Operating Systems",
+    semester: 5,
+    credits: 4,
+    department_id: 1,
+    department_name: "CSE"
+  },
+  {
+    subject_id: 203,
+    subject_name: "Computer Networks",
+    semester: 6,
+    credits: 3,
+    department_id: 1,
+    department_name: "CSE"
+  },
+  {
+    subject_id: 204,
+    subject_name: "Digital Electronics",
+    semester: 4,
+    credits: 4,
+    department_id: 2,
+    department_name: "ECE"
+  },
+  {
+    subject_id: 205,
+    subject_name: "Power Systems",
+    semester: 6,
+    credits: 4,
+    department_id: 3,
+    department_name: "EEE"
+  }
+])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a381b52727f50bbd2ce6c87'),
+    '1': ObjectId('6a381b52727f50bbd2ce6c88'),
+    '2': ObjectId('6a381b52727f50bbd2ce6c89'),
+    '3': ObjectId('6a381b52727f50bbd2ce6c8a'),
+    '4': ObjectId('6a381b52727f50bbd2ce6c8b')
+  }
+}
+db.classes.insertMany([
+  {
+    class_id: 301,
+    class_name: "CSE III-A",
+    year: 3,
+    semester: 5,
+    section: "A",
+    department_id: 1,
+    department_name: "CSE"
+  },
+  {
+    class_id: 302,
+    class_name: "CSE III-B",
+    year: 3,
+    semester: 5,
+    section: "B",
+    department_id: 1,
+    department_name: "CSE"
+  },
+  {
+    class_id: 303,
+    class_name: "ECE II-A",
+    year: 2,
+    semester: 4,
+    section: "A",
+    department_id: 2,
+    department_name: "ECE"
+  },
+  {
+    class_id: 304,
+    class_name: "EEE III-A",
+    year: 3,
+    semester: 6,
+    section: "A",
+    department_id: 3,
+    department_name: "EEE"
+  }
+])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a381b63727f50bbd2ce6c8c'),
+    '1': ObjectId('6a381b63727f50bbd2ce6c8d'),
+    '2': ObjectId('6a381b63727f50bbd2ce6c8e'),
+    '3': ObjectId('6a381b63727f50bbd2ce6c8f')
+  }
+}
+db.rooms.insertMany([
+  {
+    room_id: 401,
+    room_number: "R101",
+    capacity: 60,
+    room_type: "Theory Room"
+  },
+  {
+    room_id: 402,
+    room_number: "R102",
+    capacity: 60,
+    room_type: "Theory Room"
+  },
+  {
+    room_id: 403,
+    room_number: "LAB201",
+    capacity: 40,
+    room_type: "Lab Room"
+  }
+])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a381b72727f50bbd2ce6c90'),
+    '1': ObjectId('6a381b72727f50bbd2ce6c91'),
+    '2': ObjectId('6a381b72727f50bbd2ce6c92')
+  }
+}
+db.time_slots.insertMany([
+  {
+    slot_id: 501,
+    start_time: "09:00 AM",
+    end_time: "10:00 AM"
+  },
+  {
+    slot_id: 502,
+    start_time: "10:00 AM",
+    end_time: "11:00 AM"
+  },
+  {
+    slot_id: 503,
+    start_time: "11:00 AM",
+    end_time: "12:00 PM"
+  },
+  {
+    slot_id: 504,
+    start_time: "01:00 PM",
+    end_time: "02:00 PM"
+  },
+  {
+    slot_id: 505,
+    start_time: "02:00 PM",
+    end_time: "03:00 PM"
+  }
+])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a381ba4727f50bbd2ce6c93'),
+    '1': ObjectId('6a381ba4727f50bbd2ce6c94'),
+    '2': ObjectId('6a381ba4727f50bbd2ce6c95'),
+    '3': ObjectId('6a381ba4727f50bbd2ce6c96'),
+    '4': ObjectId('6a381ba4727f50bbd2ce6c97')
+  }
+}
+db.days.insertMany([
+  { day_id: 1, day_name: "Monday" },
+  { day_id: 2, day_name: "Tuesday" },
+  { day_id: 3, day_name: "Wednesday" },
+  { day_id: 4, day_name: "Thursday" },
+  { day_id: 5, day_name: "Friday" },
+  { day_id: 6, day_name: "Saturday" }
+])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a381bb0727f50bbd2ce6c98'),
+    '1': ObjectId('6a381bb0727f50bbd2ce6c99'),
+    '2': ObjectId('6a381bb0727f50bbd2ce6c9a'),
+    '3': ObjectId('6a381bb0727f50bbd2ce6c9b'),
+    '4': ObjectId('6a381bb0727f50bbd2ce6c9c'),
+    '5': ObjectId('6a381bb0727f50bbd2ce6c9d')
+  }
+}
+db.faculty_subjects.insertMany([
+  {
+    allocation_id: 601,
+    faculty_id: 101,
+    faculty_name: "Dr. Saran",
+    subject_id: 201,
+    subject_name: "DBMS"
+  },
+  {
+    allocation_id: 602,
+    faculty_id: 102,
+    faculty_name: "Dr. Kavya",
+    subject_id: 202,
+    subject_name: "Operating Systems"
+  },
+  {
+    allocation_id: 603,
+    faculty_id: 102,
+    faculty_name: "Dr. Kavya",
+    subject_id: 203,
+    subject_name: "Computer Networks"
+  },
+  {
+    allocation_id: 604,
+    faculty_id: 103,
+    faculty_name: "Dr. Rahul",
+    subject_id: 204,
+    subject_name: "Digital Electronics"
+  },
+  {
+    allocation_id: 605,
+    faculty_id: 104,
+    faculty_name: "Dr. Greeshma",
+    subject_id: 205,
+    subject_name: "Power Systems"
+  }
+])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a381bbb727f50bbd2ce6c9e'),
+    '1': ObjectId('6a381bbb727f50bbd2ce6c9f'),
+    '2': ObjectId('6a381bbb727f50bbd2ce6ca0'),
+    '3': ObjectId('6a381bbb727f50bbd2ce6ca1'),
+    '4': ObjectId('6a381bbb727f50bbd2ce6ca2')
+  }
+}
+db.timetable.insertMany([
+  {
+    timetable_id: 701,
+    faculty_id: 101,
+    faculty_name: "Dr.Greeshma",
+    subject_id: 201,
+    subject_name: "DBMS",
+    class_id: 301,
+    class_name: "CSE III-A",
+    room_id: 401,
+    room_number: "R101",
+    day_id: 1,
+    day_name: "Monday",
+    slot_id: 501,
+    slot_time: "09:00 AM - 10:00 AM"
+  },
+  {
+    timetable_id: 702,
+    faculty_id: 102,
+    faculty_name: "Dr. Kavya",
+    subject_id: 202,
+    subject_name: "Operating Systems",
+    class_id: 302,
+    class_name: "CSE III-B",
+    room_id: 402,
+    room_number: "R102",
+    day_id: 1,
+    day_name: "Monday",
+    slot_id: 502,
+    slot_time: "10:00 AM - 11:00 AM"
+  },
+  {
+    timetable_id: 703,
+    faculty_id: 103,
+    faculty_name: "Dr. Rahul",
+    subject_id: 204,
+    subject_name: "Digital Electronics",
+    class_id: 303,
+    class_name: "ECE II-A",
+    room_id: 401,
+    room_number: "R101",
+    day_id: 2,
+    day_name: "Tuesday",
+    slot_id: 503,
+    slot_time: "11:00 AM - 12:00 PM"
+  },
+  {
+    timetable_id: 704,
+    faculty_id: 104,
+    faculty_name: "Dr. Greeshma",
+    subject_id: 205,
+    subject_name: "Power Systems",
+    class_id: 304,
+    class_name: "EEE III-A",
+    room_id: 402,
+    room_number: "R102",
+    day_id: 3,
+    day_name: "Wednesday",
+    slot_id: 504,
+    slot_time: "01:00 PM - 02:00 PM"
+  },
+  {
+    timetable_id: 705,
+    faculty_id: 102,
+    faculty_name: "Dr. Kavya",
+    subject_id: 203,
+    subject_name: "Computer Networks",
+    class_id: 301,
+    class_name: "CSE III-A",
+    room_id: 401,
+    room_number: "R101",
+    day_id: 4,
+    day_name: "Thursday",
+    slot_id: 505,
+    slot_time: "02:00 PM - 03:00 PM"
+  }
+])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a381bd8727f50bbd2ce6ca3'),
+    '1': ObjectId('6a381bd8727f50bbd2ce6ca4'),
+    '2': ObjectId('6a381bd8727f50bbd2ce6ca5'),
+    '3': ObjectId('6a381bd8727f50bbd2ce6ca6'),
+    '4': ObjectId('6a381bd8727f50bbd2ce6ca7')
+  }
+}
+db.faculty_workload.insertMany([
+  {
+    workload_id: 801,
+    faculty_id: 101,
+    faculty_name: "Dr. Saran",
+    semester: 5,
+    total_hours: 8
+  },
+  {
+    workload_id: 802,
+    faculty_id: 102,
+    faculty_name: "Dr. Kavya",
+    semester: 5,
+    total_hours: 12
+  },
+  {
+    workload_id: 803,
+    faculty_id: 103,
+    faculty_name: "Dr. Rahul",
+    semester: 4,
+    total_hours: 6
+  },
+  {
+    workload_id: 804,
+    faculty_id: 104,
+    faculty_name: "Dr. Greeshma",
+    semester: 6,
+    total_hours: 7
+  }
+])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a381bfa727f50bbd2ce6ca8'),
+    '1': ObjectId('6a381bfa727f50bbd2ce6ca9'),
+    '2': ObjectId('6a381bfa727f50bbd2ce6caa'),
+    '3': ObjectId('6a381bfa727f50bbd2ce6cab')
+  }
+}
+db.attendance_hours.insertMany([
+  {
+    attendance_id: 901,
+    faculty_id: 101,
+    faculty_name: "Dr. Saran",
+    subject_id: 201,
+    subject_name: "DBMS",
+    date: new Date("2026-06-20"),
+    hours_taken: 2
+  },
+  {
+    attendance_id: 902,
+    faculty_id: 102,
+    faculty_name: "Dr. Kavya",
+    subject_id: 202,
+    subject_name: "Operating Systems",
+    date: new Date("2026-06-20"),
+    hours_taken: 1
+  },
+  {
+    attendance_id: 903,
+    faculty_id: 103,
+    faculty_name: "Dr. Rahul",
+    subject_id: 204,
+    subject_name: "Digital Electronics",
+    date: new Date("2026-06-21"),
+    hours_taken: 2
+  }
+])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a381c07727f50bbd2ce6cac'),
+    '1': ObjectId('6a381c07727f50bbd2ce6cad'),
+    '2': ObjectId('6a381c07727f50bbd2ce6cae')
+  }
+}
+db.notifications.insertMany([
+  {
+    notification_id: 1001,
+    faculty_id: 101,
+    faculty_name: "Dr. Saran",
+    message: "DBMS class shifted to Room R102",
+    date: new Date("2026-06-20")
+  },
+  {
+    notification_id: 1002,
+    faculty_id: 102,
+    faculty_name: "Dr. Kavya",
+    message: "Operating Systems class cancelled on Friday",
+    date: new Date("2026-06-21")
+  }
+])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6a381c17727f50bbd2ce6caf'),
+    '1': ObjectId('6a381c17727f50bbd2ce6cb0')
+  }
+}
+db.departments.find()
+db.departments.find({}, { _id: 0, department_name: 1, hod_name: 1 })
+db.departments.find({ department_name: "CSE" })
+db.departments.updateOne(
+  { department_id: 1 },
+  { $set: { hod_name: "Dr. Anil Kumar" } }
+)
+db.departments.deleteOne({ department_id: 3 })
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+db.faculty.find()
+db.faculty.find({}, { _id: 0, faculty_name: 1, designation: 1 })
+db.faculty.find({ department_name: "CSE" })
+db.faculty.find({ designation: "Assistant Professor" })
+db.faculty.find({ faculty_name: /^Dr\. K/i })
+db.faculty.updateOne(
+  { faculty_id: 101 },
+  { $set: { phone_number: "9999999999" } }
+)
+db.faculty.updateOne(
+  { faculty_id: 102 },
+  { $set: { designation: "Professor" } }
+)
+db.faculty.deleteOne({ faculty_id: 104 })
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+db.subjects.find()
+db.subjects.find({ department_name: "CSE" })
+db.subjects.find({ semester: 5 })
+db.subjects.find({ credits: { $gt: 3 } })
+db.subjects.updateOne(
+  { subject_id: 203 },
+  { $set: { credits: 4 } }
+)
+db.subjects.deleteOne({ subject_id: 205 })
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+db.classes.find()
+db.classes.find({ department_name: "CSE" })
+db.classes.find({ semester: 5 })
+db.classes.find({ section: "A" })
+db.classes.updateOne(
+  { class_id: 302 },
+  { $set: { section: "C", class_name: "CSE III-C" } }
+)
+db.classes.deleteOne({ class_id: 304 })
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+db.rooms.find()
+db.rooms.find({ room_type: "Theory Room" })
+db.rooms.find({ capacity: { $gt: 50 } })
+db.rooms.updateOne(
+  { room_id: 403 },
+  { $set: { capacity: 45 } }
+)
+db.rooms.deleteOne({ room_id: 403 })
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+db.time_slots.find()
+db.time_slots.find({ slot_id: 501 })
+db.time_slots.updateOne(
+  { slot_id: 505 },
+  { $set: { start_time: "02:30 PM", end_time: "03:30 PM" } }
+)
+db.time_slots.deleteOne({ slot_id: 505 })
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+db.days.find()
+db.days.find({ day_name: "Monday" })
+db.days.updateOne(
+  { day_id: 6 },
+  { $set: { day_name: "Holiday" } }
+)
+db.days.deleteOne({ day_id: 6 })
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+db.faculty_subjects.find()
+db.faculty_subjects.find({ faculty_id: 102 })
+db.faculty_subjects.find({ subject_name: "DBMS" })
+db.faculty_subjects.updateOne(
+  { allocation_id: 603 },
+  { $set: { subject_name: "Software Engineering", subject_id: 206 } }
+)
+db.faculty_subjects.deleteOne({ allocation_id: 605 })
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+db.timetable.find()
+db.timetable.find({ day_name: "Monday" })
+db.timetable.find({ class_name: "CSE III-A" })
+db.timetable.find({ faculty_name: "Dr. Kavya" })
+db.timetable.find({ room_number: "R101" })
+db.timetable.find({ slot_time: "09:00 AM - 10:00 AM" })
+db.timetable.updateOne(
+  { timetable_id: 701 },
+  { $set: { room_number: "R102", room_id: 402 } }
+)
+db.timetable.updateOne(
+  { timetable_id: 704 },
+  { $set: { day_name: "Friday", day_id: 5, slot_id: 505, slot_time: "02:00 PM - 03:00 PM" } }
+)
+db.timetable.deleteOne({ timetable_id: 705 })
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+db.faculty_workload.find()
+db.faculty_workload.find({ faculty_id: 102 })
+db.faculty_workload.find({ semester: 5 })
+db.faculty_workload.find({ total_hours: { $gt: 8 } })
+db.faculty_workload.updateOne(
+  { workload_id: 802 },
+  { $set: { total_hours: 14 } }
+)
+db.faculty_workload.deleteOne({ workload_id: 804 })
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+db.attendance_hours.find()
+db.attendance_hours.find({ faculty_id: 101 })
+db.attendance_hours.find({ subject_name: "DBMS" })
+db.attendance_hours.find({ date: new Date("2026-06-20") })
+db.attendance_hours.updateOne(
+  { attendance_id: 902 },
+  { $set: { hours_taken: 2 } }
+)
+db.attendance_hours.deleteOne({ attendance_id: 903 })
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+db.notifications.find()
+db.notifications.find({ faculty_id: 101 })
+db.notifications.updateOne(
+  { notification_id: 1002 },
+  { $set: { message: "Operating Systems class postponed to Saturday" } }
+)
+db.notifications.deleteOne({ notification_id: 1002 })
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+db.departments.countDocuments()
+db.faculty.countDocuments()
+db.subjects.countDocuments()
+db.timetable.countDocuments()
+db.rooms.countDocuments()
+db.notifications.countDocuments()
+1
+db.faculty.aggregate([
+  {
+    $group: {
+      _id: "$department_name",
+      total_faculty: { $sum: 1 }
+    }
+  }
+])
+
+db.subjects.aggregate([
+  {
+    $group: {
+      _id: "$department_name",
+      total_subjects: { $sum: 1 }
+    }
+  }
+])
+
+db.subjects.aggregate([
+  {
+    $group: {
+      _id: "$semester",
+      total_subjects: { $sum: 1 }
+    }
+  }
+])
+
+db.faculty_subjects.aggregate([
+  {
+    $group: {
+      _id: "$faculty_name",
+      total_subjects: { $sum: 1 }
+    }
+  }
+])
+
+db.faculty_workload.aggregate([
+  {
+    $group: {
+      _id: "$faculty_name",
+      total_hours: { $sum: "$total_hours" }
+    }
+  }
+])
+
+db.faculty_workload.aggregate([
+  {
+    $group: {
+      _id: null,
+      average_workload: { $avg: "$total_hours" }
+    }
+  }
+])
+
+db.faculty_workload.aggregate([
+  {
+    $group: {
+      _id: null,
+      max_workload: { $max: "$total_hours" }
+    }
+  }
+])
+
+db.faculty_workload.aggregate([
+  {
+    $group: {
+      _id: null,
+      min_workload: { $min: "$total_hours" }
+    }
+  }
+])
+
+db.timetable.aggregate([
+  {
+    $group: {
+      _id: "$day_name",
+      total_classes: { $sum: 1 }
+    }
+  }
+])
+
+db.timetable.aggregate([
+  {
+    $group: {
+      _id: "$room_number",
+      total_classes: { $sum: 1 }
+    }
+  }
+])
+
+db.timetable.aggregate([
+  {
+    $group: {
+      _id: "$faculty_name",
+      total_classes: { $sum: 1 }
+    }
+  }
+])
+
+db.timetable.aggregate([
+  {
+    $group: {
+      _id: "$class_name",
+      total_periods: { $sum: 1 }
+    }
+  }
+])
+
+db.timetable.aggregate([
+  {
+    $group: {
+      _id: "$subject_name",
+      total_periods: { $sum: 1 }
+    }
+  }
+])
+
+db.attendance_hours.aggregate([
+  {
+    $group: {
+      _id: "$faculty_name",
+      total_hours_taken: { $sum: "$hours_taken" }
+    }
+  }
+])
+
+db.attendance_hours.aggregate([
+  {
+    $group: {
+      _id: "$subject_name",
+      total_hours_taken: { $sum: "$hours_taken" }
+    }
+  }
+])
+
+db.attendance_hours.aggregate([
+  {
+    $group: {
+      _id: "$date",
+      total_records: { $sum: 1 }
+    }
+  }
+])
+
+db.notifications.aggregate([
+  {
+    $group: {
+      _id: "$faculty_name",
+      total_notifications: { $sum: 1 }
+    }
+  }
+])
+{
+  _id: 'Dr. Saran',
+  total_notifications: 1
+}
+db.faculty.aggregate([
+  {
+    $lookup: {
+      from: "departments",
+      localField: "department_id",
+      foreignField: "department_id",
+      as: "department_info"
+    }
+  }
+])
+
+db.subjects.aggregate([
+  {
+    $lookup: {
+      from: "departments",
+      localField: "department_id",
+      foreignField: "department_id",
+      as: "department_info"
+    }
+  }
+])
+
+db.classes.aggregate([
+  {
+    $lookup: {
+      from: "departments",
+      localField: "department_id",
+      foreignField: "department_id",
+      as: "department_info"
+    }
+  }
+])
+
+db.faculty_subjects.aggregate([
+  {
+    $lookup: {
+      from: "faculty",
+      localField: "faculty_id",
+      foreignField: "faculty_id",
+      as: "faculty_info"
+    }
+  }
+])
+
+db.faculty_subjects.aggregate([
+  {
+    $lookup: {
+      from: "subjects",
+      localField: "subject_id",
+      foreignField: "subject_id",
+      as: "subject_info"
+    }
+  }
+])
+
+db.timetable.aggregate([
+  {
+    $lookup: {
+      from: "faculty",
+      localField: "faculty_id",
+      foreignField: "faculty_id",
+      as: "faculty_info"
+    }
+  }
+])
+
+db.timetable.aggregate([
+  {
+    $lookup: {
+      from: "subjects",
+      localField: "subject_id",
+      foreignField: "subject_id",
+      as: "subject_info"
+    }
+  }
+])
+
+db.timetable.aggregate([
+  {
+    $lookup: {
+      from: "classes",
+      localField: "class_id",
+      foreignField: "class_id",
+      as: "class_info"
+    }
+  }
+])
+
+db.timetable.aggregate([
+  {
+    $lookup: {
+      from: "rooms",
+      localField: "room_id",
+      foreignField: "room_id",
+      as: "room_info"
+    }
+  }
+])
+
+db.timetable.aggregate([
+  {
+    $lookup: {
+      from: "days",
+      localField: "day_id",
+      foreignField: "day_id",
+      as: "day_info"
+    }
+  }
+])
+
+db.timetable.aggregate([
+  {
+    $lookup: {
+      from: "time_slots",
+      localField: "slot_id",
+      foreignField: "slot_id",
+      as: "slot_info"
+    }
+  }
+])
+
+db.attendance_hours.aggregate([
+  {
+    $lookup: {
+      from: "faculty",
+      localField: "faculty_id",
+      foreignField: "faculty_id",
+      as: "faculty_info"
+    }
+  }
+])
+
+db.attendance_hours.aggregate([
+  {
+    $lookup: {
+      from: "subjects",
+      localField: "subject_id",
+      foreignField: "subject_id",
+      as: "subject_info"
+    }
+  }
+])
+
+db.notifications.aggregate([
+  {
+    $lookup: {
+      from: "faculty",
+      localField: "faculty_id",
+      foreignField: "faculty_id",
+      as: "faculty_info"
+    }
+  }
+])
+{
+  _id: ObjectId('6a381c17727f50bbd2ce6caf'),
+  notification_id: 1001,
+  faculty_id: 101,
+  faculty_name: 'Dr. Saran',
+  message: 'DBMS class shifted to Room R102',
+  date: 2026-06-20T00:00:00.000Z,
+  faculty_info: [
+    {
+      _id: ObjectId('6a381b45727f50bbd2ce6c83'),
+      faculty_id: 101,
+      faculty_name: 'Dr. Saran',
+      designation: 'Assistant Professor',
+      department_id: 1,
+      department_name: 'CSE',
+      email: 'saran@college.edu',
+      phone_number: '9999999999'
+    }
+  ]
+}
+db.faculty_subjects.aggregate([
+  {
+    $group: {
+      _id: "$faculty_name",
+      total_subjects: { $sum: 1 }
+    }
+  },
+  {
+    $match: {
+      total_subjects: { $gt: 1 }
+    }
+  }
+])
+
+db.faculty_workload.find({ total_hours: { $gt: 10 } })
+
+db.timetable.find({ faculty_name: { $in: ["Dr. Saran", "Dr. Kavya"] } })
+
+db.timetable.find({
+  day_name: "Monday",
+  room_number: "R101"
+})
+
+db.attendance_hours.find({ hours_taken: { $gt: 1 } })
+{
+  _id: ObjectId('6a381c07727f50bbd2ce6cac'),
+  attendance_id: 901,
+  faculty_id: 101,
+  faculty_name: 'Dr. Saran',
+  subject_id: 201,
+  subject_name: 'DBMS',
+  date: 2026-06-20T00:00:00.000Z,
+  hours_taken: 2
+}
+{
+  _id: ObjectId('6a381c07727f50bbd2ce6cad'),
+  attendance_id: 902,
+  faculty_id: 102,
+  faculty_name: 'Dr. Kavya',
+  subject_id: 202,
+  subject_name: 'Operating Systems',
+  date: 2026-06-20T00:00:00.000Z,
+  hours_taken: 2
+}
+db.timetable.aggregate([
+  {
+    $group: {
+      _id: {
+        faculty_id: "$faculty_id",
+        day_id: "$day_id",
+        slot_id: "$slot_id"
+      },
+      count: { $sum: 1 },
+      details: { $push: "$$ROOT" }
+    }
+  },
+  {
+    $match: {
+      count: { $gt: 1 }
+    }
+  }
+])
+
+db.timetable.aggregate([
+  {
+    $group: {
+      _id: {
+        room_id: "$room_id",
+        day_id: "$day_id",
+        slot_id: "$slot_id"
+      },
+      count: { $sum: 1 },
+      details: { $push: "$$ROOT" }
+    }
+  },
+  {
+    $match: {
+      count: { $gt: 1 }
+    }
+  }
+])
+
+db.timetable.aggregate([
+  {
+    $group: {
+      _id: {
+        class_id: "$class_id",
+        day_id: "$day_id",
+        slot_id: "$slot_id"
+      },
+      count: { $sum: 1 },
+      details: { $push: "$$ROOT" }
+    }
+  },
+  {
+    $match: {
+      count: { $gt: 1 }
+    }
+  }
+])
+db.departments.createIndex({ department_id: 1 })
+db.faculty.createIndex({ faculty_id: 1 })
+db.subjects.createIndex({ subject_id: 1 })
+db.classes.createIndex({ class_id: 1 })
+db.rooms.createIndex({ room_id: 1 })
+db.time_slots.createIndex({ slot_id: 1 })
+db.days.createIndex({ day_id: 1 })
+db.faculty_subjects.createIndex({ allocation_id: 1 })
+db.timetable.createIndex({ timetable_id: 1 })
+db.faculty_workload.createIndex({ workload_id: 1 })
+db.attendance_hours.createIndex({ attendance_id: 1 })
+db.notifications.createIndex({ notification_id: 1 })
+notification_id_1
+db.faculty_workload.aggregate([
+  {
+    $project: {
+      _id: 0,
+      faculty_name: 1,
+      semester: 1,
+      total_hours: 1
+    }
+  }
+])
+
+db.faculty.aggregate([
+  {
+    $group: {
+      _id: "$department_name",
+      total_faculty: { $sum: 1 }
+    }
+  }
+])
+
+db.timetable.aggregate([
+  {
+    $group: {
+      _id: "$day_name",
+      total_classes: { $sum: 1 }
+    }
+  }
+])
+
+db.timetable.aggregate([
+  {
+    $group: {
+      _id: "$room_number",
+      total_usage: { $sum: 1 }
+    }
+  }
+])
+
+db.faculty_subjects.aggregate([
+  {
+    $group: {
+      _id: "$faculty_name",
+      subjects_assigned: { $push: "$subject_name" }
+    }
+  }
+])
+
+db.attendance_hours.aggregate([
+  {
+    $group: {
+      _id: "$faculty_name",
+      total_hours_taken: { $sum: "$hours_taken" }
+    }
+  }
+])
+
+db.notifications.find({}, { _id: 0, faculty_name: 1, message: 1, date: 1 })
+{
+  faculty_name: 'Dr. Saran',
+  message: 'DBMS class shifted to Room R102',
+  date: 2026-06-20T00:00:00.000Z
+}
+db.departments.insertOne({
+  department_id: 4,
+  department_name: "MBA",
+  hod_name: "Dr. Anusha"
+})
+
+db.faculty.insertOne({
+  faculty_id: 105,
+  faculty_name: "Dr. Teja",
+  designation: "Assistant Professor",
+  department_id: 1,
+  department_name: "CSE",
+  email: "teja@college.edu",
+  phone_number: "9012345678"
+})
+
+db.subjects.insertOne({
+  subject_id: 206,
+  subject_name: "Software Engineering",
+  semester: 5,
+  credits: 3,
+  department_id: 1,
+  department_name: "CSE"
+})
